@@ -22,3 +22,4 @@ function refreshBook() {
 }
 new MutationObserver(refreshBook).observe(document.querySelector('#status'),{childList:true})
 window.addEventListener('pageshow', refreshBook)
+document.querySelector('form').addEventListener('input', refreshBook)
