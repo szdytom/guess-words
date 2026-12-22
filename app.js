@@ -8,7 +8,29 @@ const examples = [
   ['烤好的饼凉了，再放进烤箱热一次','给办事的人塞钱让他帮忙开后门'],
   ['偷偷拿假的换走真货','结实的防御工事，有射击孔']
 ]
-let next = 0, worker, timer
+const bar = document.querySelector('progress')
+const phase = document.querySelector('#phase')
+const amount = document.querySelector('#amount')
+const retry = document.querySelector('#retry')
+let next = 0, worker, timer, pending, ready = false
+function watchdog() {
+  clearTimeout(timer)
+  timer = setTimeout(fail, 180000)
+}
+function preload() {
+  retry.hidden = true
+  bar.value = 0
+  amount.textContent = '0%'
+  phase.textContent = '正在加载模型'
+  try {
+    worker = new Worker('center.js?v=2',{type:'module'})
+    worker.onmessage = finish
+    worker.onerror = fail
+    watchdog()
+    worker.postMessage('init')
+  } catch { fail() }
+}
+retry.onclick = preload
 example.onclick = () => {
   fields.forEach((field,i) => field.value = examples[next][i])
   next = (next+1) % examples.length
@@ -26,11 +48,38 @@ function fail() {
   clearTimeout(timer)
   worker?.terminate()
   worker = null
+  pending = null
+  ready = false
+  retry.hidden = false
+  phase.textContent = '加载中断'
+  amount.textContent = ''
   busy(false)
   statusLine.textContent = '加载或计算失败，请检查网络，或用新版浏览器重试。'
 }
 function finish({data}) {
-  if (data.progress) { statusLine.textContent = data.progress; return }
+  watchdog()
+  if (data.loaded) {
+    bar.value = data.loaded
+    amount.textContent = Math.floor(bar.position*100)+'% · '+Math.floor(bar.value/1e6)+' / 639 MB'
+    return
+  }
+  if (data.ready) {
+    clearTimeout(timer)
+    ready = true
+    phase.textContent = '模型已就绪'
+    amount.textContent = '100%'
+    if (pending) {
+      watchdog()
+      worker.postMessage(pending)
+      pending = null
+    } else form.oninput()
+    return
+  }
+  if (data.progress) {
+    if (ready) statusLine.textContent = data.progress
+    else phase.textContent = data.progress
+    return
+  }
   if (data.error) return fail()
   clearTimeout(timer)
   busy(false)
@@ -58,12 +107,14 @@ form.onsubmit = event => {
     return
   }
   busy(true)
-  statusLine.textContent = worker ? '正在猜词…' : '正在加载本地模型，首次使用可能需要一点时间…'
-  try {
-    worker ??= new Worker('center.js',{type:'module'})
-    worker.onmessage = finish
-    worker.onerror = fail
-    timer = setTimeout(fail, 1200000)
-    worker.postMessage(clues)
-  } catch { fail() }
+  if (!ready) {
+    pending = clues
+    statusLine.textContent = '模型就绪后会自动猜词。'
+    if (!worker) preload()
+    return
+  }
+  statusLine.textContent = '正在猜词…'
+  watchdog()
+  worker.postMessage(clues)
 }
+preload()
