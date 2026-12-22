@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>变调猜词 · 双字词助手</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f0;color:#173e35;font:16px/1.65 system-ui,sans-serif}
+main{width:min(590px,91%);margin:6vh auto 2rem}
+header{text-align:center}
+svg{width:112px;color:#be4825}
+h1,b{font-family:"Songti SC",SimSun,serif}
+h1{font-size:clamp(36px,7vw,46px);letter-spacing:.14em;margin:0 0 6px}
+p{margin:0;color:#51645a}
+form{background:#fffef9;border:1px solid #d9ded2;border-radius:18px;padding:clamp(16px,4vw,30px);margin:26px 0 16px;box-shadow:0 5px 0 #e8e7db}
+label{display:block;font-weight:600;margin-bottom:18px}
+em{color:#b14423;font: bold 17px Georgia;margin-right:9px}
+input,button{font:inherit;color:inherit;border-radius:9px}
+input{display:block;width:100%;padding:10px 12px;margin-top:6px;border:1px solid #bcc9be;background:transparent}
+:focus-visible{outline:3px solid #e1975d;outline-offset:2px}
+nav{display:flex;gap:10px}
+button{border:none;padding:11px 17px;cursor:pointer;background:#eaf0e7;font-weight:600}
+button[type=submit]{background:#175745;color:white;flex:1}
+button:disabled{opacity:.65;cursor:wait}
+button:hover{filter:brightness(.93)}
+#status,footer{text-align:center;font-size:14px}
+article{display:grid;grid-template-columns:24px 1fr auto 1fr 24px;align-items:center;border-bottom:1px solid #d7dbcf;padding:12px 0;text-align:center;color:#657669}
+article:first-child{color:#b14423}
+b{display:block;letter-spacing:.08em;font-size:27px;color:#173e35}
+footer{margin-top:28px}a{color:inherit}
+</style>
+<main>
+<header>
+<svg viewBox="0 0 120 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4" aria-hidden="true"><path d="M4 11h19M35 18L54 5M65 6l10 12 10-12M97 5l19 13"/></svg>
+<h1>变调猜词</h1>
+<p>给两条提示，找一对双字词。<br>两个位置的读音分别相同，声调都不同。</p>
+</header>
+<form>
+<label><em>A</em>第一条提示<input required maxlength="100" placeholder="有劳动能力的人找不到工作"></label>
+<label><em>B</em>第二条提示<input required maxlength="100" placeholder="眼睛看到的空间范围"></label>
+<nav><button type="button">试试例题</button><button type="submit">猜词</button></nav>
+</form>
+<p id="status" role="status">请用简体中文，提示里避开对应答案的字。</p>
+<section aria-label="候选词对"></section>
+<footer><p>首次猜词需加载约 690 MB，建议使用电脑和 Wi-Fi<br>Qwen3-Embedding · 提示只在本机处理。</p>
+<a href="https://github.com/szdytom/guess-words">源码与数据来源</a></footer>
+</main>
+<script src="app.js"></script>
+</html>

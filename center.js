@@ -1,0 +1,53 @@
+import { Wllama } from './runtime.js'
+const engine = new Wllama({default:new URL('wllama.wasm',location.href).href})
+async function fetchFile(name) {
+  const r = await fetch(name)
+  if (!r.ok) throw Error(name+' '+r.status)
+  return r
+}
+async function init() {
+  const parts = []
+  for (let i=0;i<13;i++) {
+    const name = 'q8-'+String(i).padStart(2,'0')
+    parts.push(await (await fetchFile(name)).blob())
+    postMessage({progress:'加载模型 '+(i+1)+' / 13…'})
+  }
+  const model = new Blob(parts)
+  if(model.size!==639150592) throw Error('incomplete model')
+  await engine.loadModel([model],{embeddings:true,pooling_type:'last',n_ctx:512,n_batch:512,n_threads:1})
+  const index = new Float32Array(await (await fetchFile('center.bin')).arrayBuffer())
+  const [words,py,pairs] = await (await fetchFile('lexicon.json')).json()
+  if(index.length!==(words.length+1)*1024) throw Error('index')
+  const entry = i => [words[i],py[i]]
+  return async clues => {
+    const scores = []
+    for(const s of clues){
+      const input = 'Instruct: Given a Chinese description, retrieve the two-character Chinese word it describes.\nQuery: '+s
+      const res = await engine.createEmbedding({input})
+      const vec = res.data[0].embedding
+      if(vec.length!==1024) throw Error('embedding')
+      const norm = Math.hypot(...vec)
+      const centered = vec.map((x,k)=>x/norm-index[k])
+      const len = Math.hypot(...centered)
+      scores.push(words.map((w,j)=>{
+        if(s.includes(w[0])||s.includes(w[1])) return -Infinity
+        let dot=0
+        for(let k=0;k<1024;k++) dot+=centered[k]*index[(j+1)*1024+k]
+        return dot/len
+      }))
+    }
+    return pairs.map(([a,b])=>({a,b,score:scores[0][a]+scores[1][b]}))
+      .filter(x=>Number.isFinite(x.score)).sort((x,y)=>y.score-x.score)
+      .slice(0,3).map(({a,b})=>[entry(a),entry(b)])
+  }
+}
+let solve
+self.onmessage = async ({data})=>{
+  try {
+    solve ??= await init()
+    postMessage({rows:await solve(data)})
+  } catch(error) {
+    console.error(error)
+    postMessage({error:true})
+  }
+}
