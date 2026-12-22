@@ -9,7 +9,7 @@ if (!optOut) {
 }
 const form = document.querySelector('form')
 const fields = [...form.querySelectorAll('input[required]')]
-const [example, submit] = form.querySelectorAll('button')
+const example = form.querySelector('.heading button')
 const statusLine = document.querySelector('#status')
 const results = document.querySelector('section')
 const examples = [
@@ -21,19 +21,21 @@ let next = 0
 example.onclick = () => {
   fields.forEach((field,i) => field.value = examples[next][i])
   next = (next+1) % examples.length
-  example.textContent = '换道例题'
+  example.querySelector('span').textContent = '换道例题'
+  refreshBook()
   form.requestSubmit()
 }
-form.oninput = () => {
+form.oninput = event => {
+  if (event && !fields.includes(event.target)) return
   results.replaceChildren()
-  statusLine.textContent = '请用简体中文，提示里避开对应答案的字。'
+  statusLine.textContent = ''
 }
 function busy(value) {
   for (const el of form.elements) el.disabled = value
 }
 function finish(data) {
   busy(false)
-  statusLine.textContent = data.rows.length ? '候选词对 · 左边对应 A，右边对应 B' : '没有匹配的词对，请换个说法。'
+  statusLine.textContent = data.rows.length ? '左边对应 A，右边对应 B' : '没有匹配的词对，请换个说法。'
   data.rows.forEach((pair,i) => {
     const row = document.createElement('article')
     row.append('0'+(i+1))

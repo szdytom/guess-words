@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 186" fill="none" stroke="#242550" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <path id="star" d="M0-12Q1-2 10 0Q1 2 0 12Q-1 2-10 0Q-1-2 0-12Z"/>
+ <g id="eye" fill="#242550" stroke="none"><ellipse rx="4" ry="8"/><circle cy="-3" r="1.5" fill="white"/></g>
+</defs>
+<g fill="#dddffc" stroke="none"><ellipse cx="109" cy="170" rx="53" ry="5"/><ellipse cx="244" cy="170" rx="51" ry="5"/></g>
+<g stroke-width="3"><use href="#star" x="37" y="77" fill="#ffda65"/><use href="#star" x="302" y="35" fill="#ffda65"/><use href="#star" transform="translate(319 119) scale(.7)" fill="#afaaff"/></g>
+<path d="M96 127q-5 20-23 26m57-23q-2 12 11 30m83-30q-12 6-10 26m44-31q7 11 26 7" stroke-width="5"/>
+<g fill="#242550"><ellipse cx="72" cy="153" rx="5" ry="10" transform="rotate(28 72 153)"/><path d="M136 164q-5-15 11-10 12 5 6 9zM208 161q-12 0-5-6 12-10 16 3l-1 3z"/><ellipse cx="284" cy="130" rx="5" ry="10" transform="rotate(26 284 130)"/></g>
+<path d="M77 106q-26 26-27 3m106-14q13 3 19-19m30 22q-14 2-20-22m96 12q18 15 26-5" stroke-width="5"/>
+<g transform="rotate(-12 114 90)">
+ <rect x="65" y="48" width="97" height="89" rx="21" fill="#edaa40"/>
+ <rect x="71" y="43" width="93" height="88" rx="19" fill="#ffda65"/>
+ <path d="M84 65q0-10 11-10" stroke="#fff2b4" stroke-width="5"/>
+ <path d="M95 31l38-14" stroke-width="11"/><path d="M95 31l38-14" stroke="#ffda65" stroke-width="5"/>
+ <use href="#eye" x="110" y="82"/><use href="#eye" x="140" y="82"/>
+ <path d="M115 94q10 3 21 0-2 16-11 15-8-1-10-15" fill="#242550"/>
+ <path d="M120 102q5-5 12-1-5 10-12 1" stroke="none" fill="#fc9382"/>
+ <path d="M97 95h6m43 0h6" stroke="#ff9971" stroke-width="6"/>
+</g>
+<g transform="rotate(10 243 90)">
+ <rect x="201" y="48" width="96" height="90" rx="21" fill="#716ae0"/>
+ <rect x="198" y="43" width="92" height="89" rx="19" fill="#afaaff"/>
+ <path d="M209 66q0-12 12-12" stroke="#dfdfff" stroke-width="5"/>
+ <path d="M226 20l20 13 19-15" stroke-width="11"/><path d="M226 20l20 13 19-15" stroke="#afaaff" stroke-width="5"/>
+ <path d="M212 85q6-11 13 0m22 0q6-11 13 0m-34 10q12 15 21 0" stroke-width="4.5"/>
+ <path d="M212 97h6m38 0h7" stroke="#ffacb4" stroke-width="6"/>
+</g>
+<path d="M165 47l6 9m9-15v12m15-7-6 10M53 46l-8-7m7 19-11-3m261 89 9 4" stroke="#5149df" stroke-width="4"/>
+</svg>
