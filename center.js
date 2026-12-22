@@ -6,12 +6,27 @@ async function fetchFile(name) {
   return r
 }
 async function init() {
+  // Keep complete parts across page loads, even if a later request fails.
+  const cache = await self.caches?.open('qwen-q8-06507c7b').catch(()=>null)
   const parts = []
-  for (let i=0;i<13;i++) {
+  let completed = 0
+  async function part(i) {
     const name = 'q8-'+String(i).padStart(2,'0')
-    parts.push(await (await fetchFile(name)).blob())
-    postMessage({progress:'加载模型 '+(i+1)+' / 13…'})
+    const hit = await cache?.match(name)
+    const blob = await (hit || await fetchFile(name)).blob()
+    const expected = i===12 ? 639150592-12*47*1048576 : 47*1048576
+    if(blob.size!==expected) {
+      await cache?.delete(name)
+      throw Error('incomplete '+name)
+    }
+    if(cache && !hit) await cache.put(name,new Response(blob)).catch(()=>{})
+    parts[i] = blob
+    postMessage({progress:'加载模型 '+(++completed)+' / 13…'})
   }
+  for (let i=0;i<13;i+=3) {
+    await Promise.all(Array.from({length:Math.min(3,13-i)},(_,k)=>part(i+k)))
+  }
+  postMessage({progress:'正在启动 Qwen3…'})
   const model = new Blob(parts)
   if(model.size!==639150592) throw Error('incomplete model')
   await engine.loadModel([model],{embeddings:true,pooling_type:'last',n_ctx:512,n_batch:512,n_threads:1})
@@ -45,6 +60,7 @@ let solve
 self.onmessage = async ({data})=>{
   try {
     solve ??= await init()
+    postMessage({progress:'正在猜词…'})
     postMessage({rows:await solve(data)})
   } catch(error) {
     console.error(error)
