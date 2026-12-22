@@ -20,6 +20,8 @@ function refreshBook() {
   document.querySelector('.intro').hidden = show
   document.querySelector('.output').hidden = !show
 }
+if(document.querySelector('.clue')) {
 new MutationObserver(refreshBook).observe(document.querySelector('#status'),{childList:true})
 window.addEventListener('pageshow', refreshBook)
 document.querySelector('form').addEventListener('input', refreshBook)
+}
