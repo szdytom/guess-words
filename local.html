@@ -33,12 +33,18 @@ footer{margin-top:28px}a{color:inherit}
 .loader div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
 progress{width:100%;height:12px;accent-color:#207455;display:block;margin:6px 0}
 #retry{padding:3px 12px}
+.rules{text-align:left;max-width:32em;margin:12px auto 0}
+.rules p+p{margin-top:5px}
 </style>
 <main>
 <header>
 <svg viewBox="0 0 120 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4" aria-hidden="true"><path d="M4 11h19M35 18L54 5M65 6l10 12 10-12M97 5l19 13"/></svg>
 <h1>变调猜词</h1>
-<p>给两条提示，找一对双字词。<br>两个位置的读音分别相同，声调都不同。</p>
+<div class="rules">
+<p>根据两条释义，猜出 A、B 两个双字词。</p>
+<p>把 A 的两个字分别换个声调，就能读出 B。两个位置的声调都必须改变，拼音的其余部分保持不变。</p>
+<p>每个词的两个字都不能出现在它自己的释义里。</p>
+</div>
 </header>
 <div class="loader">
 <div><span id="phase" role="status">正在加载模型</span><span id="amount">0%</span><button hidden id="retry">重新加载</button></div>
