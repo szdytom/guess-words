@@ -1,3 +1,9 @@
+const endpoint = 'https://guess-words.sztom.workers.dev'
+if (navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl) {
+  fetch(endpoint+'/view', {
+    method:'POST', credentials:'omit', referrerPolicy:'no-referrer'
+  }).catch(()=>{})
+}
 const form = document.querySelector('form')
 const fields = [...form.querySelectorAll('input')]
 const [example, submit] = form.querySelectorAll('button')
@@ -50,7 +56,8 @@ form.onsubmit = async event => {
   busy(true)
   statusLine.textContent = '正在猜词…'
   try {
-    const response = await fetch('https://guess-words.sztom.workers.dev/solve',{
+    const response = await fetch(endpoint+'/solve',{
+      credentials:'omit',referrerPolicy:'no-referrer',
       method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify(clues),signal:AbortSignal.timeout(30000)
     })
